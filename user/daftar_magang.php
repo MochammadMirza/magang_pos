@@ -18,7 +18,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $punya_surat_pengantar = mysqli_real_escape_string($conn, $_POST['punya_surat_pengantar']);
     $siap_taati_aturan = mysqli_real_escape_string($conn, $_POST['siap_taati_aturan']);
 
-    if ($punya_cv == "Ya" && $punya_surat_pengantar == "Ya" && $siap_taati_aturan == "Ya") {
+    $cek = mysqli_query($conn, "SELECT * FROM pendaftaran_magang 
+                               WHERE email='$email' OR no_hp='$no_hp'");
+
+    if (mysqli_num_rows($cek) > 0) {
+        $pesan = "<div class='error'>Email atau No HP sudah pernah digunakan untuk mendaftar.</div>";
+    } elseif ($mulai_magang > $selesai_magang) {
+        $pesan = "<div class='error'>Tanggal mulai magang tidak boleh lebih besar dari tanggal selesai.</div>";
+    } else {
         $sql = "INSERT INTO pendaftaran_magang 
         (nama_lengkap, email, no_hp, asal_sekolah, jurusan, semester, mulai_magang, selesai_magang, posisi_pilihan, alasan, punya_cv, punya_surat_pengantar, siap_taati_aturan)
         VALUES
@@ -29,8 +36,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         } else {
             $pesan = "<div class='error'>Gagal menyimpan data: " . mysqli_error($conn) . "</div>";
         }
-    } else {
-        $pesan = "<div class='error'>Pendaftaran ditolak. Semua persyaratan wajib dipenuhi.</div>";
     }
 }
 ?>
@@ -190,11 +195,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </style>
 </head>
 <body>
-    <div class="navbar">
+<div class="navbar">
     <h3>POS MAGANG</h3>
     <div>
         <a href="../index.php">Beranda</a>
-        <a href="daftar_magang.php">Daftar Magang</a>
     </div>
 </div>
     <div class="container">
