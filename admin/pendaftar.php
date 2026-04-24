@@ -1,6 +1,12 @@
 <?php
-include '../config/koneksi.php';
+session_start();
 
+if (!isset($_SESSION['admin_login'])) {
+    header("Location: login.php");
+    exit;
+}
+
+include '../config/koneksi.php';
 $data = mysqli_query($conn, "SELECT * FROM pendaftaran_magang ORDER BY id DESC");
 ?>
 
@@ -9,6 +15,7 @@ $data = mysqli_query($conn, "SELECT * FROM pendaftaran_magang ORDER BY id DESC")
 <head>
     <meta charset="UTF-8">
     <title>Admin - Seleksi Peserta</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -16,8 +23,29 @@ $data = mysqli_query($conn, "SELECT * FROM pendaftaran_magang ORDER BY id DESC")
             padding: 30px;
         }
 
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
         h1 {
             color: #1e3a8a;
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
         }
 
         table {
@@ -82,11 +110,18 @@ $data = mysqli_query($conn, "SELECT * FROM pendaftaran_magang ORDER BY id DESC")
         .btn-menunggu {
             background: #f59e0b;
         }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
     </style>
 </head>
 <body>
 
-<h1>Seleksi Peserta Magang</h1>
+<div class="header">
+    <h1>Seleksi Peserta Magang</h1>
+    <a href="logout.php" class="logout-btn">Logout</a>
+</div>
 
 <table>
     <tr>

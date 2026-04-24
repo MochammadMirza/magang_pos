@@ -233,7 +233,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <label>No HP</label>
                     <input type="text" name="no_hp" required>
                 </div>
+<div class="form-group">
+    <label>IPK / NILAI</label>
+    <input type="text" name="IPK / NILAI" required>
+</div>
 
+<div class="form-group">
+    <label>Alamat Rumah</label>
+    <textarea name="alamat" rows="3" required></textarea>
+</div>
                 <div class="form-group">
                     <label>Asal Sekolah / Kampus</label>
                     <input type="text" name="asal_sekolah" required>
